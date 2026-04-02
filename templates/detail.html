@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>공지 상세</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <span>📢 공지 상세</span>
+    <a href="/notice">목록</a>
+</div>
+
+<div class="container">
+<div class="card">
+    <h2>{{notice.title}}</h2>
+    <p>{{notice.content}}</p>
+</div>
+</div>
+
+</body>
+</html>

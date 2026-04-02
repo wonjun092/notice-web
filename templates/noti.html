@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>공지 목록</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* 헤더 배경은 부드러운 검은색, 글자색은 밝은 색(이전 헤더 배경색)으로 변경 */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header span {
+            font-weight: bold;
+        }
+        .header-menu a {
+            color: #f1f1f1 !important; /* 메뉴 글자색도 동일하게 적용 */
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .header-menu a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span>📢 공지 게시판</span>
+    <div class="header-menu">
+        <a href="/mypage">마이페이지</a>
+        <a href="/logout">로그아웃</a>
+    </div>
+</div>
+
+<div class="container">
+
+<p style="margin-top: 20px;">현재 사용자: <strong>{{user}}</strong></p>
+
+{% if user == 'admin' %}
+<div class="card">
+    <h2>공지 작성</h2>
+    <form method="POST">
+        <input type="datetime-local" name="datetime">
+        <input name="title" placeholder="제목">
+        <input name="content" placeholder="내용">
+        <button type="submit">등록</button>
+    </form>
+</div>
+{% endif %}
+
+<h2>공지 목록</h2>
+
+{% for n in notices %}
+<div class="card">
+    <a href="/notice/{{loop.index0}}">
+        <h3>{{n.title}}</h3>
+    </a>
+
+    {% if user == 'admin' %}
+        <div style="margin-top: 10px;">
+            <a href="/edit/{{loop.index0}}" style="margin-right: 10px;">수정</a>
+            <a href="/delete/{{loop.index0}}" style="color: #e74c3c;">삭제</a>
+        </div>
+    {% endif %}
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>로그인</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <span>📢 공지 시스템</span>
+</div>
+
+<div class="login-container">
+
+    <div class="login-box">
+        <h2>로그인</h2>
+
+        <form method="POST">
+            <input name="id" placeholder="아이디">
+            <input name="pw" type="password" placeholder="비밀번호">
+            <button type="submit">로그인</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

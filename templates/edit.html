@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>공지 수정</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <span>✏️ 공지 수정</span>
+</div>
+
+<div class="container">
+<div class="card">
+<form method="POST">
+    <input name="title" value="{{notice.title}}">
+    <input name="content" value="{{notice.content}}">
+    <button type="submit">수정 완료</button>
+</form>
+</div>
+</div>
+
+</body>
+</html>
